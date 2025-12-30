@@ -1,0 +1,440 @@
+/* =====================
+   GOOGLE FONT
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* =====================
+   RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =====================
+   BODY & BACKGROUND
+===================== */
+body {
+  min-height: 100vh;
+  color: #1f2937;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  background-image: url("main-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =====================
+   FLOATING BLOBS
+===================== */
+.blob {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.blob1 {
+  background: #ff6ec4;
+  top: 5%;
+  left: -120px;
+}
+
+.blob2 {
+  background: #7873f5;
+  bottom: 15%;
+  right: -120px;
+}
+
+.blob3 {
+  background: #4ade80;
+  top: 55%;
+  left: 40%;
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  padding: 3.5rem 1rem 2rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  background: linear-gradient(to right, #ff6ec4, #7873f5, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  margin-top: 0.6rem;
+  color: #f6f5f5;
+  font-size: 1rem;
+}
+
+/* =====================
+   GLASS SECTION CARD
+===================== */
+.section {
+  max-width: 900px;
+  margin: 1.6rem auto;
+  padding: 2.2rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-4px);
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+/* =====================
+   MOOD SECTION
+===================== */
+.mood-section {
+  background-image: url("mood-bg.jpg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+.mood-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  z-index: 0;
+}
+
+.mood-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.mood-options {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.mood-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 2.2rem;
+  cursor: pointer;
+  background: rgba(255,255,255,0.6);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite;
+  transition: all 0.25s ease;
+}
+
+.mood-btn:hover {
+  transform: scale(1.2);
+}
+
+.mood-btn.active {
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  box-shadow: 0 0 30px rgba(255,110,196,0.8);
+}
+
+/* floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* =====================
+   TEXTAREA
+===================== */
+textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: rgba(255,255,255,0.75);
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.primary-btn {
+  border: none;
+  padding: 0.85rem 2.4rem;
+  border-radius: 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(120,115,245,0.5);
+}
+
+/* =====================
+   MUSIC SECTION
+===================== */
+.music-section {
+  background-image: url("music-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+
+
+.music-cards {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.music-card {
+  min-width: 230px;
+  padding: 1.6rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  color: #fff;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.music-card:hover {
+  transform: scale(1.08);
+}
+
+.music-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.25), transparent);
+}
+
+.play-btn {
+  margin-top: 0.8rem;
+  border: none;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* =====================
+   BREATHING SECTION
+===================== */
+.breathing-section {
+  text-align: center;
+}
+.breathing-section {
+  background-image: url("breath-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+
+.breathing-circle {
+  width: 170px;
+  height: 170px;
+  margin: 1.5rem auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #22d3ee, #7873f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: breathe 6s infinite;
+}
+
+.breathing-circle span {
+  color: white;
+  font-weight: 500;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* =====================
+   AFFIRMATION
+===================== */
+.affirmation-card {
+  padding: 2rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fde68a, #fca5a5);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.affirmation-section {
+  background-image: url("affirmation-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+
+/* =====================
+   CHECKLIST
+===================== */
+.checklist li {
+  list-style: none;
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+.checklist-section {
+  background-image: url("checklist-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+
+/* =====================
+   CALM SECTION
+===================== */
+.calm-section {
+  background-image: url("calm-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 26px;
+}
+
+/* =====================
+   TOAST MESSAGE
+===================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  animation: fadeUp 0.4s ease;
+  z-index: 100;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .section {
+    margin: 1rem;
+    padding: 1.6rem;
+  }
+
+  .header h1 {
+    font-size: 2.3rem;
+  }
+}
+
+/* =====================
+   AFFIRMATION BUTTON
+===================== */
+.secondary-btn {
+  margin-top: 1.2rem;
+  padding: 0.9rem 2.6rem;
+  border: none;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #ff9a9e,
+    #fad0c4,
+    #fbc2eb,
+    #a18cd1
+  );
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite, pulse 2.5s infinite;
+  box-shadow: 0 12px 30px rgba(255, 154, 158, 0.45);
+  transition: all 0.35s ease;
+}
+
+/* Hover effect */
+.affirm-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 45px rgba(161, 140, 209, 0.6);
+}
+
+/* Click effect */
+.affirm-btn:active {
+  transform: scale(0.95);
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Soft pulse  */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 154, 158, 0.6); }
+  70% { box-shadow: 0 0 0 16px rgba(255, 154, 158, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 154, 158, 0); }
+}
+.play-btn {
+  cursor: pointer;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  font-weight: 400;
+  display: flex;
+  justify-content: center;
+}
+
+/* Footer */
+.footer{
+  display: flex;
+  justify-content: center;
+  color:rgb(215, 7, 42);
+}
